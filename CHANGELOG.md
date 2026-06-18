@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.1 (2026-06-18)
+
+Full Changelog: [v1.3.0...v1.3.1](https://github.com/openai/openai-cli/compare/v1.3.0...v1.3.1)
+
+### Chores
+
+* **internal:** codegen related update ([57caf1e](https://github.com/openai/openai-cli/commit/57caf1eaf22f37257b314ca7f6094c0a814a7415))
+
 ## 1.3.0 (2026-06-17)
 
 Full Changelog: [v1.2.0...v1.3.0](https://github.com/openai/openai-cli/compare/v1.2.0...v1.3.0)
