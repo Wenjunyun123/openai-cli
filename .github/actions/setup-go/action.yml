@@ -17,7 +17,19 @@ runs:
     - name: Configure Git for access to the Go SDK's staging repo
       if: github.repository == 'stainless-sdks/openai-cli'
       shell: bash
-      run: git config --global url."https://x-access-token:${{ steps.get_token.outputs.github_access_token }}@github.com/stainless-sdks/openai-go".insteadOf "https://github.com/stainless-sdks/openai-go"
+      env:
+        GITHUB_ACCESS_TOKEN: ${{ steps.get_token.outputs.github_access_token }}
+      run: |
+        git_config_global="${RUNNER_TEMP}/stainless-gitconfig"
+        if [[ -f "${HOME}/.gitconfig" ]]; then
+          cp "${HOME}/.gitconfig" "$git_config_global"
+        else
+          touch "$git_config_global"
+        fi
+        chmod 600 "$git_config_global"
+        token_username="x-access-token"
+        git config --file "$git_config_global" url."https://${token_username}:${GITHUB_ACCESS_TOKEN}@github.com/stainless-sdks/openai-go".insteadOf "https://github.com/stainless-sdks/openai-go"
+        echo "GIT_CONFIG_GLOBAL=$git_config_global" >> "$GITHUB_ENV"
 
     - name: Setup go
       uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
